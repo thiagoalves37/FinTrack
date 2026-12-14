@@ -266,7 +266,7 @@ Quando o grupo for entregar a **versão final** com banco de dados funcionando n
 3. No menu esquerdo **Network Access**, clique em **Add IP Address** e selecione **Allow Access from Anywhere (`0.0.0.0/0`)** -> **Confirm**. *(Sem o `0.0.0.0/0`, o Render será bloqueado pelo firewall do Atlas!).*
 4. Volte em **Database** > clique em **Connect** > **Drivers** e copie a string de conexão. Substitua `<password>` pela senha criada e adicione `/fintrack` antes do `?`:
    ```text
-   mongodb+srv://usuario:senha123@cluster0.xxxxx.mongodb.net/fintrack?retryWrites=true&w=majority
+   mongodb+srv://<usuario>:<senha>@<seu-cluster>.mongodb.net/fintrack?retryWrites=true&w=majority
    ```
 
 #### Etapa B — Hospedar o Backend (`backend/`) no Render
