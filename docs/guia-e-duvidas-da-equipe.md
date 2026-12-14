@@ -216,7 +216,7 @@ Como passei o repositório para o Thiago e encerrei a hospedagem que ficava vinc
 
 ### 4.1 O que é o Render e o que faz CADA opção do menu `New +`
 
-O **Render** (https://render.com) é um serviço de hospedagem em nuvem que se conecta direto ao nosso GitHub. Em vez de a gente precisar alugar um servidor Linux e configurar tudo na mão, o Render puxa o código do GitHub, compila e gera um link público com `https://...onrender.com`.
+O **Render** é um serviço de hospedagem em nuvem que se conecta direto ao nosso GitHub (use sempre https://dashboard.render.com/register para criar conta ou https://dashboard.render.com para abrir o painel). Em vez de a gente precisar alugar um servidor Linux e configurar tudo na mão, o Render puxa o código do GitHub, compila e gera um link público com `https://...onrender.com`.
 
 Quando vocês criarem uma conta no Render e clicarem no botão **`New +`** (no canto superior direito do painel), vão aparecer **6 opções diferentes**. Muita gente erra aí porque os nomes são parecidos, então aqui está o que cada uma realmente faz e quais usamos no FinTrack:
 
@@ -262,10 +262,16 @@ Eu escolhi hospedar o projeto como **`Static Site`** durante a entrega parcial p
 
 Agora que o repositório está na conta do Thiago (`https://github.com/thiagoalves37/FinTrack`), o ideal é o próprio Thiago (ou quem ficar responsável pelo deploy com acesso de colaborador ao repositório) criar a hospedagem na sua conta do Render. Leva menos de 3 minutos:
 
-#### Passo 1 — Criar a conta e conectar o GitHub
-1. Acesse https://render.com e clique em **Get Started for Free**.
-2. Clique em **Continue with GitHub** (não crie com e-mail/senha solto; entrando direto com o GitHub a integração já fica pronta).
-3. Quando o Render perguntar a quais repositórios pode ter acesso, autorize todos ou selecione especificamente o repositório **`FinTrack`**.
+#### Passo 1 — Criar a conta pelo LINK DIRETO e conectar o GitHub
+> **ATENÇÃO — Problema ao criar conta pela página inicial do Render:**  
+> Quando eu fui criar minha conta entrando pela página inicial (`render.com`), o botão de cadastro da home bugava/não redirecionava direito. **Não tentem criar pela home!** Cliquem direto no link de registro do painel abaixo, que já cai direto na tela de criação de conta:
+> - **Link direto para criar a conta:** https://dashboard.render.com/register  
+> - **Link direto para entrar no painel (depois de criada):** https://dashboard.render.com  
+> *(Dica extra: se o navegador de vocês estiver traduzindo a página automaticamente para português ou com AdBlock muito agressivo, desativem a tradução/bloqueador nessa aba na hora de clicar no botão do GitHub para não travar o redirecionamento).*
+
+1. Abra direto **https://dashboard.render.com/register**.
+2. Clique no botão **`GitHub`** (para criar a conta já vinculada ao GitHub — não crie com e-mail/senha separado, porque entrando com o GitHub a permissão de deploy já fica conectada na hora).
+3. Quando o GitHub perguntar a quais repositórios o Render pode ter acesso, autorize todos ou selecione especificamente o repositório **`FinTrack`**.
 
 #### Passo 2 — Criar o `Static Site`
 1. No painel principal (*Dashboard*) do Render, clique em **`New +`** (canto superior direito) e clique em **`Static Site`**.
