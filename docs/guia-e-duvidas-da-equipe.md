@@ -1,26 +1,26 @@
 # Guia Geral, Hospedagem (Render) e Central de Dúvidas da Equipe — FinTrack
 
 > **DOCUMENTO INTERNO DE APOIO E PASSAGEM DE BASTÃO DA EQUIPE:**  
-> Este guia foi preparado para que qualquer integrante consiga rodar, alterar, publicar no Render, conectar o banco de dados e resolver problemas no **FinTrack** sem depender de ninguém e sem ficar com nenhuma dúvida.  
-> *(Nota: este é um guia interno para o grupo. Nos documentos oficiais avaliados pela professora — como `README.md` e `docs/manual-tecnico-parcial.md` — mantenham sempre o texto acadêmico limpo e **sem emojis**).*
+> Deixei este guia pronto antes de passar a responsabilidade do repositório para o Thiago (`@thiagoalves37`), reunindo tudo o que vocês vão precisar para rodar o projeto, hospedar do zero no Render, conectar o banco de dados e resolver qualquer erro sem depender de mim e sem ficar nenhuma lacuna.  
+> *(Lembrete importante: este aqui é um guia interno nosso. Nos documentos oficiais que a professora avalia — como `README.md` e `docs/manual-tecnico-parcial.md` — mantenham sempre o texto técnico limpo e **sem emojis**).*
 
 ---
 
 ## Sumário Rápido (Qual é a sua dúvida?)
 
 1. [Integrantes e Visão Geral do Projeto](#1-integrantes-e-visão-geral-do-projeto)
-2. [Mapa Completo do Código (Onde mexer para alterar cada coisa)](#2-mapa-completo-do-código-onde-mexer-para-alterar-cada-coisa)
-3. [Como Rodar o Projeto no Computador (Passo a Passo no VS Code)](#3-como-rodar-o-projeto-no-computador-passo-a-passo-no-vs-code)
-4. [Tudo sobre o Render, PWA e Hospedagem (Explicado do Zero)](#4-tudo-sobre-o-render-pwa-e-hospedagem-explicado-do-zero)
-   - [4.1 O que é o Render e o que está hospedado lá hoje?](#41-o-que-é-o-render-e-o-que-está-hospedado-lá-hoje)
-   - [4.2 Como o site atualiza quando fazemos `git push`?](#42-como-o-site-atualiza-quando-fazemos-git-push)
-   - [4.3 Regra de Ouro do PWA: Como forçar o celular a atualizar (`sw.js`)](#43-regra-de-ouro-do-pwa-como-forçar-o-celular-a-atualizar-swjs)
-   - [4.4 Como criar/recriar o Frontend (Static Site) em outra conta do Render](#44-como-criarrecriar-o-frontend-static-site-em-outra-conta-do-render)
-   - [4.5 Como hospedar o Backend (API) + MongoDB Atlas no Render para a Entrega Final](#45-como-hospedar-o-backend-api--mongodb-atlas-no-render-para-a-entrega-final)
-5. [Transferência de Dono do Repositório no GitHub (O que muda para o grupo)](#5-transferência-de-dono-do-repositório-no-github-o-que-muda-para-o-grupo)
+2. [Mapa Completo do Código e Como o App Funciona por Dentro](#2-mapa-completo-do-código-e-como-o-app-funciona-por-dentro)
+3. [Como Rodar no Computador e Como Instalar Pacotes sem Quebrar Nada](#3-como-rodar-no-computador-e-como-instalar-pacotes-sem-quebrar-nada)
+4. [Tudo sobre o Render, PWA e Hospedagem (Explicado em Cada Detalhe)](#4-tudo-sobre-o-render-pwa-e-hospedagem-explicado-em-cada-detalhe)
+   - [4.1 O que é o Render e o que faz CADA opção do menu `New +`](#41-o-que-é-o-render-e-o-que-faz-cada-opção-do-menu-new-)
+   - [4.2 Por que eu tinha colocado o FinTrack como `Static Site`?](#42-por-que-eu-tinha-colocado-o-fintrack-como-static-site)
+   - [4.3 Passo a passo completo para hospedar o Frontend / PWA (`Static Site`)](#43-passo-a-passo-completo-para-hospedar-o-frontend--pwa-static-site)
+   - [4.4 Como funciona o Auto-Deploy, onde ver erros (Logs) e o cache do PWA no celular (`sw.js`)](#44-como-funciona-o-auto-deploy-onde-ver-erros-logs-e-o-cache-do-pwa-no-celular-swjs)
+   - [4.5 Passo a passo para a Entrega Final: Hospedar o Backend (`Web Service`) + MongoDB Atlas e ligar os dois](#45-passo-a-passo-para-a-entrega-final-hospedar-o-backend-web-service--mongodb-atlas-e-ligar-os-dois)
+5. [Sobre a Transferência do Repositório no GitHub (O que muda para o grupo)](#5-sobre-a-transferência-do-repositório-no-github-o-que-muda-para-o-grupo)
 6. [Fluxo de Git em Equipe e Como Resolver Conflitos sem Desespero](#6-fluxo-de-git-em-equipe-e-como-resolver-conflitos-sem-desespero)
-7. [Roteiro do que Falta para a Entrega Final](#7-roteiro-do-que-falta-para-a-entrega-final)
-8. [Perguntas Frequentes e Solução de Erros Comuns (FAQ)](#8-perguntas-frequentes-e-solução-de-erros-comuns-faq)
+7. [Roteiro do que Falta para a Entrega Final + Regras do Banco e Backlog](#7-roteiro-do-que-falta-para-a-entrega-final--regras-do-banco-e-backlog)
+8. [Perguntas Frequentes e Solução de Erros Comuns (FAQ Completo)](#8-perguntas-frequentes-e-solução-de-erros-comuns-faq-completo)
 
 ---
 
@@ -46,7 +46,7 @@
 
 ---
 
-## 2. Mapa Completo do Código (Onde mexer para alterar cada coisa)
+## 2. Mapa Completo do Código e Como o App Funciona por Dentro
 
 O projeto usa arquitetura **Monorepo** (uma única pasta raiz contendo `frontend/`, `backend/` e `docs/`):
 
@@ -130,9 +130,22 @@ FinTrack/
 - **Criar rota de Login/Cadastro no servidor:** criar `usuarioController.js` e `usuarioRoutes.js` em `backend/src/` e registrar em `backend/src/server.js`
 - **Forçar atualização do cache do app instalado no celular:** mudar `CACHE_NAME` na linha 1 de `frontend/public/sw.js`
 
+### 3 detalhes da arquitetura que eu montei e que vocês precisam entender antes de editar
+
+1. **Não confundam "Aprender Finanças" com "Aprender & Recompensas":**
+   - **Aprender Finanças (na `HomeScreen.js`):** são os **4 vídeos curtos `.mp4` próprios criados com IA** (`mesada.mp4`, `orcamento.mp4`, `investir.mp4`, `consumo.mp4`) que ficam salvos dentro de `frontend/public/videos/` e tocam direto dentro do aplicativo usando o componente `PlayerVideoIA.js`. Não apaguem essa pasta `public/videos/`!
+   - **Aprender & Recompensas (na aba `AprenderScreen.js`):** são os **8 temas educativos que redirecionam para o YouTube** e exigem que o dependente responda ao **mini-quiz obrigatório de 3 perguntas** (precisa acertar pelo menos **2 de 3** para ganhar `+50 pts`). Toda vez que o dependente responde o quiz, o sistema envia automaticamente um registro com a nota dele para o **sino da Central de Notificações do Responsável** (`PainelPaisScreen.js`).
+
+2. **Como funciona a navegação entre telas sem biblioteca externa (`frontend/App.js`):**
+   - Para evitar conflitos de versão do React Navigation na Web/PWA e manter aquela moldura responsiva de celular tanto no computador quanto no smartphone, eu criei uma **pilha de navegação simples direto no `frontend/App.js`** (`pilha`, `navegar('NomeDaTela', params)` e `voltar()`).
+   - Se precisarem criar uma tela nova (ex.: `LoginScreen.js`), basta criar o arquivo em `frontend/src/screens/LoginScreen.js`, importar no topo do `frontend/App.js` e adicionar um `case 'Login':` dentro do `renderChildScreen()` (ou mostrar antes do `activeRole` enquanto não houver usuário logado).
+
+3. **Como abrir modais/janelas dentro do celular sem estourar a moldura (`Sheet.js` e `Toast.js`):**
+   - Sempre que precisarem abrir um formulário ou aviso rápido, **não usem `Alert.alert` nativo** (no navegador web o `Alert.alert` do React Native às vezes não faz nada ou abre um popup feio do navegador). Usem o componente `<Sheet visivel={...} onClose={...} titulo="...">` para janelas e `mostrarToast('Mensagem!')` (do `useFinance()`) para avisos!
+
 ---
 
-## 3. Como Rodar o Projeto no Computador (Passo a Passo no VS Code)
+## 3. Como Rodar no Computador e Como Instalar Pacotes sem Quebrar Nada
 
 ### Pré-requisitos
 Tenha instalado no computador o **Node.js 18+** (https://nodejs.org/pt-br) e o **Git** (https://git-scm.com).
@@ -142,26 +155,52 @@ Tenha instalado no computador o **Node.js 18+** (https://nodejs.org/pt-br) e o *
 2. No menu superior, clique em **Terminal > New Terminal** (ou pressione `` Ctrl + ' ``).
 3. Confirme que o terminal está na pasta raiz `FinTrack`.
 
-### Passo 1 — Instalar todas as dependências (só precisa na 1ª vez ou quando alguém instalar pacote novo)
+### Método Rápido (direto da pasta raiz `FinTrack`)
+
+#### Passo 1 — Instalar todas as dependências (na 1ª vez ou quando alguém adicionar pacote novo)
 ```bash
 npm run install:all
 ```
 *(Esse comando entra sozinho em `frontend/` e `backend/` e roda `npm install` nos dois).*
 
-### Passo 2 — Rodar o Frontend no navegador
+#### Passo 2 — Rodar o Frontend no navegador (Terminal 1)
 ```bash
 npm run web
 ```
 - O Expo iniciará o **Metro Bundler** e mostrará no terminal: `Waiting on http://localhost:8081`.
 - Abra `http://localhost:8081` no navegador (caso não abra sozinho).
 
-### Passo 3 — Rodar o Backend em paralelo (em um segundo terminal)
-1. Clique no ícone **`+`** no canto direito do painel de terminal do VS Code para abrir um **segundo terminal** (não feche o primeiro!).
+#### Passo 3 — Rodar o Backend em paralelo (Terminal 2)
+1. Clique no ícone **`+`** no canto direito do painel de terminal do VS Code para abrir um **segundo terminal** (deixe o Terminal 1 rodando!).
 2. No segundo terminal, rode:
 ```bash
 npm run backend
 ```
 - O servidor iniciará na porta `3000`: `http://localhost:3000/api/health`.
+
+### Método Manual (entrando em cada subpasta separadamente)
+Se preferir entrar pasta por pasta:
+- **Para o Frontend:** `cd frontend` -> `npm install` -> `npm run web`
+- **Para o Backend:** `cd backend` -> `npm install` -> `npm run dev`
+
+### CUIDADO AO INSTALAR BIBLIOTECAS NOVAS (Regra do Monorepo!)
+Nunca rodem `npm install nome-de-pacote` solto na pasta raiz `FinTrack/` (e nunca rodem `npm install ..`)!
+- Se o pacote novo for para a **API / servidor** (ex.: `bcryptjs`, `jsonwebtoken`):
+  ```bash
+  cd backend
+  npm install bcryptjs jsonwebtoken
+  ```
+- Se o pacote novo for para o **Aplicativo / telas**: entrem em `frontend` e usem **`npx expo install`** em vez de `npm install` comum, porque o Expo escolhe automaticamente a versão compatível com o **SDK 52** sem quebrar o app:
+  ```bash
+  cd frontend
+  npx expo install nome-do-pacote
+  ```
+
+### Como testar o Backend em 1 clique sem nem abrir o Frontend
+Eu e o Guilherme já deixamos o arquivo **`docs/api-requests.http`** pronto!
+1. No VS Code, vá na aba de **Extensões** (ícone de quadradinhos na esquerda) e instale a extensão gratuita **`REST Client`** (autor: *Huachao Mao*).
+2. Com o `npm run backend` ligado, abra o arquivo `docs/api-requests.http`.
+3. Vai aparecer um botãozinho escrito **`Send Request`** em cima de cada rota (`GET /api/health`, `POST /api/transacoes`, `POST /api/metas`, etc.). É só clicar nele que o VS Code mostra a resposta JSON da API ao lado, sem precisar instalar Postman!
 
 ### Importante entender: como o Frontend conversa com o Backend?
 - No arquivo `frontend/src/context/FinanceContext.js`, a constante `API_BASE_URL` procura a variável `process.env.EXPO_PUBLIC_API_URL`. Se ela não existir, o app tenta chamar `http://localhost:3000`.
@@ -169,156 +208,210 @@ npm run backend
 
 ---
 
-## 4. Tudo sobre o Render, PWA e Hospedagem (Explicado do Zero)
+## 4. Tudo sobre o Render, PWA e Hospedagem (Explicado em Cada Detalhe)
 
-Muitas pessoas do grupo nunca mexeram no **Render**, então esta seção explica exatamente o que ele é, como está configurado hoje e como vocês mesmos podem gerenciá-lo ou recriá-lo do zero.
-
-### 4.1 O que é o Render e o que está hospedado lá hoje?
-
-O **Render** (https://render.com) é uma plataforma de hospedagem em nuvem gratuita para projetos estudantis/pequenos que se conecta diretamente ao **GitHub**.
-
-No Render existem dois tipos principais de serviço que interessam ao FinTrack:
-
-1. **Static Site (Site Estático) — Sempre 100% gratuito e nunca "dorme":**
-   - Serve arquivos prontos de frontend (HTML, CSS, JavaScript, imagens e vídeos `.mp4`).
-   - **É isso que está no ar hoje** em `https://fintrack-kiyt.onrender.com`.
-   - O Render pega a pasta `frontend/`, roda o comando `npx expo export -p web` (que empacota todo o nosso app React Native em um site dentro de `frontend/dist/`) e publica essa pasta `dist` na internet com HTTPS.
-   - **Atenção:** um *Static Site* **não roda servidor Node.js (`backend/`) nem banco de dados**. Por isso, hoje o link do Render roda apenas a interface (Frontend/PWA) usando a contingência local do navegador.
-
-2. **Web Service (Servidor Backend) — Tem plano gratuito (Free), mas "dorme" após 15 min sem acesso:**
-   - Serve para rodar servidores de verdade em Node.js + Express (a nossa pasta `backend/`).
-   - Na **Entrega Final**, quando vocês conectarem o **MongoDB Atlas**, vocês vão criar um *Web Service* no Render para a pasta `backend/` (o passo a passo completo está na seção **4.5** abaixo!).
+Como passei o repositório para o Thiago e encerrei a hospedagem que ficava vinculada à minha conta pessoal do Render, escrevi esta seção explicando **absolutamente tudo do zero**. Mesmo quem nunca ouviu falar no Render vai conseguir subir o Frontend e o Backend sem travar em nenhuma tela.
 
 ---
 
-### 4.2 Como o site atualiza quando fazemos `git push`?
+### 4.1 O que é o Render e o que faz CADA opção do menu `New +`
 
-O Render fica "vigiando" a branch **`main`** do repositório no GitHub:
+O **Render** (https://render.com) é um serviço de hospedagem em nuvem que se conecta direto ao nosso GitHub. Em vez de a gente precisar alugar um servidor Linux e configurar tudo na mão, o Render puxa o código do GitHub, compila e gera um link público com `https://...onrender.com`.
 
-1. Sempre que um commit novo entra na branch `main` (seja por **Merge de um Pull Request** no GitHub ou `git push origin main`), o GitHub avisa o Render automaticamente.
-2. O Render inicia um **Build** automático (leva cerca de **1 a 2 minutos**):
-   - Clona o código mais recente da `main`;
-   - Entra na pasta `frontend`;
-   - Instala os pacotes (`npm install`) e gera o pacote web (`npx expo export -p web`);
-   - Publica a pasta `dist` gerada.
-3. Quando aparece `Your site is live` no painel do Render, o link público já foi atualizado!
+Quando vocês criarem uma conta no Render e clicarem no botão **`New +`** (no canto superior direito do painel), vão aparecer **6 opções diferentes**. Muita gente erra aí porque os nomes são parecidos, então aqui está o que cada uma realmente faz e quais usamos no FinTrack:
 
-**E se o deploy falhar no Render?**
-- Entre no painel do Render (https://dashboard.render.com), clique no serviço do FinTrack e abra a aba **Events** ou **Logs**.
-- Lá aparece o terminal completo dizendo exatamente qual linha ou arquivo quebrou (quase sempre é algum `import` com nome errado ou erro de sintaxe JavaScript).
-- **Dica de ouro antes de dar push:** sempre teste no seu PC rodando `cd frontend` e `npx expo export -p web`. Se esse comando terminar com `Exported: dist` no seu computador, ele **vai passar de primeira** no Render! *(A pasta `dist/` já está no `.gitignore`, então ela nunca suja o Git).*
+1. **`Static Site` (Site Estático) — USAMOS PARA O FRONTEND (`pasta frontend/`):**
+   - **O que é:** serve páginas e arquivos prontos para o navegador (HTML, CSS, JavaScript compilado, ícones PNG e os vídeos `.mp4`).
+   - **Como funciona no nosso projeto:** o Render entra na pasta `frontend/`, roda o comando do Expo que converte o aplicativo React Native em um site (`npx expo export -p web`), pega a pasta `dist` gerada e coloca no ar em uma rede global (CDN).
+   - **Vantagens:** é **100% gratuito para sempre** (nem pede cartão), suporta **PWA** (instalar na tela inicial do celular) e **nunca "dorme"** — qualquer pessoa que clicar no link abre o app em menos de 1 segundo.
+   - **Limitação:** ele **não roda servidor Node.js/Express** em tempo de execução. Ele só entrega a interface visual para o navegador do usuário.
 
----
+2. **`Web Service` (Serviço Web / Servidor) — USAREMOS PARA O BACKEND (`pasta backend/`):**
+   - **O que é:** um servidor Linux de verdade que fica ligado rodando um processo contínuo e escutando uma porta HTTP — exatamente o nosso `backend/src/server.js` (Node.js + Express).
+   - **Quando usar:** na **Entrega Final**, quando vocês quiserem que as rotas `/api/transacoes`, `/api/metas`, `/api/aprovacoes` e o futuro `/api/auth/login` rodem na internet conectados ao **MongoDB Atlas**.
+   - **Plano gratuito e o detalhe da "hibernação" (Cold Start):** o *Web Service* tem a opção **Free** (gratuita), mas o Render desliga temporariamente servidores gratuitos que passam **15 minutos sem receber nenhum acesso**. Quando alguém acessa depois desse tempo, a **primeira** requisição demora cerca de **30 a 50 segundos** enquanto o Render liga o servidor de novo; depois que acorda, fica rápido normal.
 
-### 4.3 Regra de Ouro do PWA: Como forçar o celular a atualizar (`sw.js`)
+3. **`Private Service` (Serviço Privado) — NÃO USAR:**
+   - É parecido com o *Web Service*, mas **não gera link público na internet** (só aceita conexões internas dentro da rede privada do Render) e **não tem plano gratuito**. Se colocarem o backend aqui, o aplicativo no celular ou navegador nunca vai conseguir acessar a API.
 
-O FinTrack é um **PWA (Progressive Web App)** — ou seja, pode ser instalado na tela inicial do Android e do iPhone como se fosse um aplicativo da loja.
+4. **`Background Worker` (Processo de Fila) — NÃO USAR:**
+   - Serve apenas para robôs de fila em segundo plano que não têm URL nem respondem HTTP, além de ser pago.
 
-Quem faz isso funcionar é o arquivo **`frontend/public/sw.js`** (*Service Worker*). Na **linha 1** dele existe o nome do cache:
+5. **`Cron Job` (Tarefa Agendada) — NÃO USAR:**
+   - Serve apenas para rodar um script com hora marcada (ex.: "rodar meia-noite e desligar") e também é pago.
 
-```javascript
-const CACHE_NAME = 'fintrack-pwa-v8';
-```
-
-**O que você PRECISA saber sempre que subir uma alteração visual para o Render:**
-- Os celulares guardam cache agressivo de PWAs instalados.
-- Sempre que vocês fizerem uma alteração importante nas telas e forem publicar na `main`, **abram `frontend/public/sw.js` e aumentem o número da versão na linha 1** (por exemplo, de `'fintrack-pwa-v8'` para `'fintrack-pwa-v9'`, depois `'v10'`, e assim por diante).
-- Isso faz o celular apagar automaticamente o cache antigo e carregar a versão nova assim que o usuário fechar e abrir o app!
-- *(Observação: em `localhost` no computador, o `index.html` já desativa o Service Worker automaticamente para nunca atrapalhar vocês durante o desenvolvimento).*
+6. **`Postgres` e `Key Value` (Bancos internos do Render) — NÃO USAR:**
+   - O banco `Postgres` do Render é **SQL** (e no plano grátis **ele expira e apaga o banco inteiro após 30 dias**!), e `Key Value` é cache Redis. Como a nossa arquitetura usa **MongoDB (NoSQL com Mongoose)**, o nosso banco na nuvem deve ser criado no **MongoDB Atlas** (que tem plano gratuito permanente `M0`), e **não** nesses bancos do Render.
 
 ---
 
-### 4.4 Como criar/recriar o Frontend (Static Site) em outra conta do Render
+### 4.2 Por que eu tinha colocado o FinTrack como `Static Site`?
 
-**Por que isso é importante:** a hospedagem atual (`fintrack-kiyt.onrender.com`) está vinculada à conta pessoal do Render do João Pedro. Quando o repositório for transferido para o novo responsável do grupo (ex.: Gabriel), o novo responsável pode gerenciar a própria hospedagem criando uma conta gratuita no Render em **2 minutos**:
+Eu escolhi hospedar o projeto como **`Static Site`** durante a entrega parcial por **4 motivos técnicos bem específicos** que vale vocês saberem (inclusive caso a professora pergunte na apresentação):
 
+1. **Resolver o bloqueio do Expo Go no celular:** o nosso projeto usa **Expo SDK 52**, enquanto o aplicativo *Expo Go* da Play Store e da App Store atualizou para o **SDK 58**. Por causa disso, escanear o QR Code pelo Expo Go dava erro de incompatibilidade. Ao exportar o `frontend/` para web e hospedar como **Static Site + PWA** no Render, qualquer celular Android ou iPhone pôde abrir o link no navegador e instalar o FinTrack na tela inicial com ícone próprio e tela cheia, sem depender do Expo Go.
+2. **Abertura instantânea para avaliação da professora:** como um *Static Site* nunca entra em hibernação no plano gratuito, eu tinha certeza de que, não importava o dia ou horário em que a professora abrisse o link, o app carregaria na hora sem ficar 50 segundos numa tela em branco esperando servidor acordar.
+3. **O `FinanceContext.js` já tinha contingência local pronta:** como na entrega parcial o Login e a conexão em produção com o MongoDB Atlas ainda ficariam para a entrega final, eu programei o `frontend/src/context/FinanceContext.js` para ter reserva local em memória no navegador. Assim, mesmo com o Render rodando apenas o *Static Site* (sem o servidor `backend/` na nuvem), todos os fluxos — pedir despesa, aprovar no painel dos pais, criar metas, ver os vídeos `.mp4` de IA, responder o mini-quiz das aulas do YouTube e receber notificações — funcionavam 100% na demonstração.
+4. **No Render, Frontend e Backend ficam separados mesmo na versão final:** muita gente acha que depois precisa "apagar o Static Site e jogar tudo num Web Service". **Não é assim!** A arquitetura correta no Render para o nosso Monorepo é manter **dois serviços separados apontando para o mesmo repositório do GitHub**:
+   - **Serviço 1 (`Static Site`):** aponta para a pasta `frontend` (entrega o aplicativo/PWA rápido e sem dormir).
+   - **Serviço 2 (`Web Service`):** aponta para a pasta `backend` (roda a API Express conectada ao MongoDB Atlas).
+
+---
+
+### 4.3 Passo a passo completo para hospedar o Frontend / PWA (`Static Site`)
+
+Agora que o repositório está na conta do Thiago (`https://github.com/thiagoalves37/FinTrack`), o ideal é o próprio Thiago (ou quem ficar responsável pelo deploy com acesso de colaborador ao repositório) criar a hospedagem na sua conta do Render. Leva menos de 3 minutos:
+
+#### Passo 1 — Criar a conta e conectar o GitHub
 1. Acesse https://render.com e clique em **Get Started for Free**.
-2. Escolha **Continue with GitHub** (faça login com a mesma conta do GitHub onde está o repositório `FinTrack` e autorize o acesso ao repositório).
-3. No painel do Render, clique no botão **New +** (canto superior direito) e escolha **Static Site**.
-4. Selecione o repositório **`FinTrack`** na lista.
-5. Preencha os campos **exatamente** com os valores abaixo:
+2. Clique em **Continue with GitHub** (não crie com e-mail/senha solto; entrando direto com o GitHub a integração já fica pronta).
+3. Quando o Render perguntar a quais repositórios pode ter acesso, autorize todos ou selecione especificamente o repositório **`FinTrack`**.
 
-| Campo no Render | O que preencher | Por quê? |
+#### Passo 2 — Criar o `Static Site`
+1. No painel principal (*Dashboard*) do Render, clique em **`New +`** (canto superior direito) e clique em **`Static Site`**.
+2. Na lista de repositórios do GitHub, clique em **`FinTrack`** (ou `thiagoalves37/FinTrack`).
+3. Preencha cada campo do formulário **exatamente** como na tabela abaixo:
+
+| Campo na tela do Render | Valor exato para digitar/escolher | Atenção máxima neste detalhe! |
 |---|---|---|
-| **Name** | `fintrack` (ou `fintrack-app`) | Define o endereço `https://nome.onrender.com` |
-| **Branch** | `main` | Faz deploy automático de tudo que entrar na `main` |
-| **Root Directory** | `frontend` | Diz ao Render que o site fica dentro da subpasta `frontend/` |
-| **Build Command** | `npm install && npx expo export -p web` | Instala dependências e gera a pasta estática `dist` |
-| **Publish Directory** | `dist` | Pasta final criada pelo Expo que vai para o ar |
+| **Name** | `fintrack-app` *(ou `fintrack-ubm`)* | Esse nome vira o link final: `https://fintrack-app.onrender.com`. Se o nome já existir no Render global, coloque um sufixo tipo `fintrack-pei3`. |
+| **Project / Environment** | *(Pode deixar em branco)* | É só organização visual de pastas dentro do Render, não afeta nada. |
+| **Branch** | `main` | Faz o Render publicar sempre a versão oficial aprovada na `main`. |
+| **Root Directory** | `frontend` | **NÃO ESQUEÇAM ESTE CAMPO!** Como nosso repositório é um Monorepo, o Expo fica dentro de `frontend/`. Se deixar em branco, o Render vai tentar rodar na raiz e o build vai falhar! |
+| **Build Command** | `npm install && npx expo export -p web` | Instala todos os pacotes do frontend e manda o Expo gerar o site estático otimizado dentro de `frontend/dist`. |
+| **Publish Directory** | `dist` | Como o `Root Directory` já é `frontend`, basta escrever `dist` (não escreva `frontend/dist`, senão ele procura `frontend/frontend/dist`!). |
 
-6. Clique em **Deploy Static Site** e aguarde cerca de 1 minuto até aparecer **`Live`**.
-7. *(Recomendado)* No menu lateral esquerdo do serviço criado no Render, clique em **Redirects/Rewrites**, clique em **Add Rule** e adicione:
-   - **Source:** `/*`
-   - **Destination:** `/index.html`
-   - **Action:** `Rewrite`
-   *(Isso garante que qualquer rota aberta direto pela URL nunca dê erro 404).*
-8. Se o endereço `.onrender.com` mudar (por exemplo, para `https://fintrack-ubm.onrender.com`), lembre-se de atualizar o link novo no `README.md` e no cabeçalho de `docs/manual-tecnico-parcial.md`!
+4. *(Variáveis de Ambiente)* Se vocês ainda estiverem subindo só o Frontend sem o Backend na nuvem, podem deixar **Environment Variables** vazio. Se já tiverem subido o Backend (seção 4.5), adicionem aqui `EXPO_PUBLIC_API_URL` com o link do backend.
+5. Clique no botão final **`Deploy Static Site`**.
+
+#### Passo 3 — Acompanhar o primeiro Build e configurar a regra de `Rewrite`
+1. O Render vai abrir uma tela preta de terminal mostrando o progresso:
+   - `Cloning from https://github.com/.../FinTrack`
+   - `Installing dependencies with npm...`
+   - `Running build command 'npm install && npx expo export -p web'...`
+   - `Starting Metro Bundler` -> `Exported: dist` -> `Uploading build...` -> **`Your site is live`**!
+2. *(Obs.: se aparecer no log `21 vulnerabilities` do `npm`, podem ignorar — são avisos internos normais de subpacotes de desenvolvimento do CLI do Expo SDK 52 e não impedem nem afetam o site).*
+3. Assim que ficar **Live**, olhe no menu lateral esquerdo desse serviço no Render e clique em **`Redirects/Rewrites`**:
+   - Clique em **`Add Rule`** e preencha:
+     - **Source:** `/*`
+     - **Destination:** `/index.html`
+     - **Action:** `Rewrite` *(atenção: escolha **Rewrite**, e não Redirect!)*
+   - Clique em **Save Changes**. Isso garante que, se alguém atualizar a página em qualquer endereço interno do PWA, o Render sempre entregue o `index.html` do aplicativo em vez de dar erro `404 Not Found`.
+
+#### Passo 4 — Atualizar o link novo na documentação do projeto
+Como eu removi o link antigo (`fintrack-kiyt.onrender.com`), assim que o novo `Static Site` de vocês gerar a nova URL (ex.: `https://fintrack-app.onrender.com`), atualizem esse endereço em **4 lugares**:
+1. Na seção **About (Sobre)**, clicando no ícone de engrenagem na barra lateral direita da página inicial do repositório no GitHub (campo *Website*).
+2. No arquivo `README.md`.
+3. No cabeçalho do arquivo `docs/manual-tecnico-parcial.md` (linha *Versão publicada (PWA)*).
+4. Na coluna de observação do **item 7** em `docs/product-backlog.csv`.
 
 ---
 
-### 4.5 Como hospedar o Backend (API) + MongoDB Atlas no Render para a Entrega Final
+### 4.4 Como funciona o Auto-Deploy, onde ver erros (Logs) e o cache do PWA no celular (`sw.js`)
 
-Quando o grupo for entregar a **versão final** com banco de dados funcionando na nuvem, sigam estes 3 passos exatos:
+#### Auto-Deploy (Atualização Automática)
+Depois que o `Static Site` estiver criado uma vez, vocês **não precisam entrar no Render toda hora**:
+- Toda vez que alguém fizer **Merge de um Pull Request na `main`** (ou `git push origin main`), o GitHub avisa o Render sozinho.
+- O Render refaz o build em cerca de **1 minuto** e atualiza o site no ar automaticamente.
 
-#### Etapa A — Criar o Banco Gratuito no MongoDB Atlas
-1. Crie uma conta gratuita em https://www.mongodb.com/cloud/atlas e crie um cluster **M0 (Free)**.
-2. No menu esquerdo **Database Access**, clique em **Add New Database User**, escolha *Password*, crie um usuário e uma senha simples (apenas letras e números, sem caracteres especiais como `@` ou `#` para não quebrar a URL) e dê permissão *Read and write to any database*.
-3. No menu esquerdo **Network Access**, clique em **Add IP Address** e selecione **Allow Access from Anywhere (`0.0.0.0/0`)** -> **Confirm**. *(Sem o `0.0.0.0/0`, o Render será bloqueado pelo firewall do Atlas!).*
-4. Volte em **Database** > clique em **Connect** > **Drivers** e copie a string de conexão. Substitua `<password>` pela senha criada e adicione `/fintrack` antes do `?`:
+#### Como testar no seu PC antes para nunca quebrar o Render
+Antes de mandar código do frontend para a `main`, rode no terminal do VS Code:
+```bash
+cd frontend
+npx expo export -p web
+```
+Se terminar escrito `Exported: dist` sem erro vermelho, é 100% garantido que o build no Render vai passar! *(E não se preocupe com a pasta `frontend/dist` que aparecer no seu computador: ela já está listada no `.gitignore`, então nunca sobe lixo para o GitHub).*
+
+Se algum dia o Render mostrar status **`Deploy failed`** em vermelho:
+1. Abra o painel do Render -> clique no serviço -> clique em **`Events`** e abra o **`Deploy failed`** para ver o **Log**.
+2. Role até as linhas finais do erro: quase sempre foi algum arquivo importado com letra maiúscula/minúscula diferente (o Windows ignora maiúsculas em nomes de arquivo, mas o servidor do Render é **Linux** e diferencia `HomeScreen.js` de `homescreen.js`!).
+3. Se precisar forçar uma recompilação do zero no Render, clique no botão **`Manual Deploy`** (canto superior direito do serviço) e escolha **`Clear build cache & deploy`**.
+
+#### REGRA DE OURO DO CELULAR — O Cache do PWA (`frontend/public/sw.js`)
+Prestem muita atenção nisso porque eu bati cabeça com isso quando ajustei o layout para celular:
+- Para o aplicativo poder ser instalado na tela inicial do Android e do iPhone como PWA, eu criei o Service Worker em **`frontend/public/sw.js`**.
+- Na **linha 1** desse arquivo está escrito:
+  ```javascript
+  const CACHE_NAME = 'fintrack-pwa-v8';
+  ```
+- O navegador do celular salva os arquivos do PWA nesse cache. Se vocês mudarem uma tela, derem push na `main` e esquecerem de mudar esse nome, **no celular de quem já abriu antes pode continuar aparecendo a versão velha**!
+- **Solução simples:** sempre que forem publicar uma mudança visual na `main`, abram `frontend/public/sw.js` e subam o número na linha 1 (`'fintrack-pwa-v9'`, depois `'fintrack-pwa-v10'`, etc.). Quando o `CACHE_NAME` muda, o código que deixei no `activate` do `sw.js` apaga todos os caches antigos do celular automaticamente!
+- *(Em `localhost` no computador, deixei um script no `frontend/public/index.html` que desativa esse cache automaticamente para nunca atrapalhar enquanto vocês estão programando).*
+
+---
+
+### 4.5 Passo a passo para a Entrega Final: Hospedar o Backend (`Web Service`) + MongoDB Atlas e ligar os dois
+
+Para a **Entrega Final**, vocês vão precisar que os dados salvem de verdade no banco em nuvem. Basta seguir estas 3 etapas na ordem:
+
+#### Etapa A — Criar o banco gratuito no MongoDB Atlas
+1. Entre em https://www.mongodb.com/cloud/atlas, crie uma conta gratuita e crie um Cluster no plano **`M0` (Free)**.
+2. No menu lateral esquerdo, vá em **Security > Database Access**:
+   - Clique em **Add New Database User** -> método **Password**.
+   - Crie um nome de usuário (ex.: `fintrack_admin`) e uma senha contendo **apenas letras e números** (evitem `@`, `#`, `%` ou `/` na senha, porque caracteres especiais quebram o formato da URL `mongodb+srv://`).
+   - Em *Database User Privileges*, deixe **Read and write to any database** e salve.
+3. No menu lateral esquerdo, vá em **Security > Network Access**:
+   - Clique em **Add IP Address** e clique no botão **Allow Access from Anywhere** (vai preencher `0.0.0.0/0`) -> **Confirm**.
+   - **Por que isso é obrigatório?** Os servidores gratuitos do Render mudam de endereço IP o tempo todo. Se você liberar só o IP da sua casa e não liberar `0.0.0.0/0`, o backend no Render vai ser bloqueado pelo firewall do Atlas!
+4. Volte em **Deployment > Database**, clique em **Connect** no seu cluster -> escolha **Drivers** (Node.js) e copie a string de conexão. Troque a senha no lugar indicado e escreva **`/fintrack`** logo antes do `?` para definir o nome do banco:
    ```text
    mongodb+srv://<usuario>:<senha>@<seu-cluster>.mongodb.net/fintrack?retryWrites=true&w=majority
    ```
+   *(NUNCA colem a senha real dentro de nenhum arquivo `.md` ou `.js` que vá para o GitHub, senão o detector de segredos do GitHub abre alerta de vazamento público! A URI real só deve ser colada no arquivo `.env` local — que o `.gitignore` bloqueia — e na tela secreta de Environment Variables do Render).*
 
-#### Etapa B — Hospedar o Backend (`backend/`) no Render
-1. No painel do Render, clique em **New +** > **Web Service** (não escolha Static Site aqui!).
-2. Selecione o mesmo repositório **`FinTrack`**.
-3. Preencha os campos exatamente assim:
+#### Etapa B — Criar o `Web Service` do Backend no Render
+1. No painel do Render, clique em **`New +`** e desta vez escolha **`Web Service`** (não escolha Static Site!).
+2. Conecte o mesmo repositório **`FinTrack`**.
+3. Preencha os campos **exatamente** assim:
 
-| Campo no Render | O que preencher |
-|---|---|
-| **Name** | `fintrack-api` |
-| **Region** | `Ohio (US East)` ou `Oregon (US West)` |
-| **Branch** | `main` |
-| **Root Directory** | `backend` |
-| **Runtime** | `Node` |
-| **Build Command** | `npm install` |
-| **Start Command** | `npm start` |
-| **Instance Type** | `Free` |
+| Campo na tela do Render | Valor exato para digitar/escolher | Por quê? |
+|---|---|---|
+| **Name** | `fintrack-api` | Vai gerar `https://fintrack-api.onrender.com` (ou nome parecido). |
+| **Region** | `Ohio (US East)` ou `Oregon` | Qualquer região padrão gratuita funciona bem. |
+| **Branch** | `main` | Atualiza a API automaticamente a cada merge na `main`. |
+| **Root Directory** | `backend` | **OBRIGATÓRIO!** Diz ao Render para entrar na pasta `backend/`. |
+| **Runtime** | `Node` | Ambiente Node.js para rodar o Express. |
+| **Build Command** | `npm install` | Instala Express, Mongoose, CORS, dotenv, etc. *(Aqui NÃO usa `nodemon`, só `npm install`)*. |
+| **Start Command** | `npm start` | Executa `node src/server.js` (já configurado no `backend/package.json`). |
+| **Instance Type** | **`Free`** | Seleciona o plano gratuito ($0/mês). |
 
-4. Ainda nessa tela, role até **Environment Variables**, clique em **Add Environment Variable** e adicione:
-   - `MONGODB_URI` = *(cole a string completa do MongoDB Atlas da Etapa A)*
-   - `NODE_ENV` = `production`
-   *(Não precisa definir `PORT`: o próprio Render injeta `PORT` automaticamente e o nosso `backend/src/server.js` já lê `process.env.PORT || 3000`).*
-5. Clique em **Deploy Web Service**. Quando ficar **Live**, teste abrindo no navegador:
-   `https://fintrack-api.onrender.com/api/health` -> deve retornar `{"status":"online",...}`!
+4. Antes de clicar em criar, role até a seção **Environment Variables**, clique em **Add Environment Variable** e cadastre estas duas variáveis:
+   - **Variável 1:** Key = `MONGODB_URI` | Value = *(cole a string real do MongoDB Atlas da Etapa A)*
+   - **Variável 2:** Key = `NODE_ENV` | Value = `production`
+   - *(Não precisa cadastrar `PORT`: o Render define a porta interna sozinho e o nosso `backend/src/server.js` já usa `process.env.PORT || 3000`).*
+5. Clique em **`Deploy Web Service`** e acompanhe o log até aparecer:
+   - `[MongoDB] Conectado: ...mongodb.net`
+   - `[FinTrack Backend] Servidor rodando na porta ...`
+   - **`Your service is live`**!
+6. Teste abrindo no navegador: `https://URL-DO-SEU-BACKEND.onrender.com/api/health`. Se aparecer um JSON com `"status": "online"`, a API está 100% no ar!
 
-> **Detalhe importante sobre o plano Free de Web Service no Render:** após 15 minutos sem receber nenhuma visita, o servidor gratuito entra em modo de economia ("hiberna"). A **primeira** requisição depois disso demora cerca de **30 a 50 segundos** para acordar o servidor, e depois todas as seguintes respondem rápido. No dia de apresentar para a professora, abram o link `/api/health` no navegador 2 minutinhos antes da apresentação começar para já deixá-lo acordado!
+> **Dica para o dia da apresentação final:** lembre-se que o `Web Service` gratuito dorme após 15 minutos sem uso. Dois minutos antes de começar a apresentar para a professora, abram `https://URL-DO-SEU-BACKEND.onrender.com/api/health` no celular/PC só para acordar o servidor — assim, durante a apresentação, todas as telas vão salvar e aprovar despesas instantaneamente!
 
-#### Etapa C — Conectar o Frontend publicado ao Backend publicado
-1. Vá no serviço **Static Site** do Frontend no Render.
-2. No menu lateral esquerdo, clique em **Environment**.
-3. Adicione a variável:
+#### Etapa C — Conectar o Frontend (`Static Site`) ao Backend (`Web Service`)
+1. Copie a URL base do seu `Web Service` recém-criado (exemplo: `https://fintrack-api.onrender.com` — **sem colocar `/api` e sem barra `/` no final!**).
+2. No painel do Render, abra o serviço **`Static Site`** do Frontend (criado na seção 4.3).
+3. No menu lateral esquerdo, clique em **`Environment`** -> **Add Environment Variable**:
    - **Key:** `EXPO_PUBLIC_API_URL`
-   - **Value:** `https://fintrack-api.onrender.com` *(coloque a URL exata do Web Service da Etapa B, **sem barra `/` no final**)*.
-4. Salve e clique em **Manual Deploy > Clear build cache & deploy** (como o Expo injeta variáveis `EXPO_PUBLIC_*` no momento do build, é obrigatório rodar um novo deploy do Static Site depois de salvar a variável).
-5. Pronto! O PWA publicado passará a conversar direto com a API na nuvem e gravar no MongoDB Atlas.
+   - **Value:** `https://fintrack-api.onrender.com` *(o link exato do backend de vocês, sem `/` no final)*.
+4. Clique em **Save Changes**.
+5. **PASSO CRUCIAL:** no `Static Site`, apenas salvar a variável **não atualiza o site sozinho**, porque o Expo grava o valor de `EXPO_PUBLIC_API_URL` dentro do pacote JavaScript durante o comando de build! Então, logo após salvar a variável, clique no botão **`Manual Deploy`** (canto superior direito) -> **`Clear build cache & deploy`**.
+6. Quando esse build terminar (1 minuto), o PWA do Frontend já estará conversando diretamente com o Backend na nuvem e salvando tudo no MongoDB Atlas!
 
 ---
 
-## 5. Transferência de Dono do Repositório no GitHub (O que muda para o grupo)
+## 5. Sobre a Transferência do Repositório no GitHub (O que muda para o grupo)
 
-Quando a posse do repositório `FinTrack` for transferida no GitHub (`Settings > General > Danger Zone > Transfer ownership`) para outro integrante (ex.: Gabriel):
+O repositório já foi transferido para o Thiago e agora responde oficialmente em **`https://github.com/thiagoalves37/FinTrack`**. O que todos do grupo precisam saber:
 
-1. **Atenção ao prazo de correção da professora:** só façam a transferência **depois que a professora corrigir e lançar a nota da entrega atual**, para que o link enviado no AVA permaneça idêntico durante a avaliação dela (embora o GitHub crie redirecionamento automático da URL antiga para a nova).
-2. **O histórico de commits de todos os 6 integrantes continua 100% intacto:** ninguém perde commits, branches nem Pull Requests na transferência.
-3. **O antigo dono pode continuar como Colaborador:** após aceitar a transferência, o novo dono deve ir em `Settings > Collaborators > Add people` caso queira manter todos com permissão de escrita.
-4. **Comando que TODOS do grupo devem rodar no terminal do seu PC após a transferência:**
-   Para apontar o Git local para o novo endereço do repositório, basta rodar na pasta `FinTrack`:
+1. **Links antigos continuam redirecionando:** o GitHub redireciona automaticamente `joaopedropenna/FinTrack` para `thiagoalves37/FinTrack` (então o link enviado na entrega anterior do AVA continua abrindo normalmente).
+2. **O histórico de commits dos 6 integrantes permanece 100% intacto:** ninguém perdeu commits, branches nem PRs.
+3. **Atualizem o endereço remoto no terminal do VS Code de vocês:**
+   Quem já tinha clonado o projeto antes no computador deve rodar este comando uma única vez dentro da pasta `FinTrack`:
    ```bash
-   git remote set-url origin https://github.com/USUARIO_DO_NOVO_DONO/FinTrack.git
+   git remote set-url origin https://github.com/thiagoalves37/FinTrack.git
    git remote -v
    ```
-5. **Atualizar os links na documentação:** substituir `joaopedropenna/FinTrack` por `USUARIO_DO_NOVO_DONO/FinTrack` no `README.md` e em `docs/manual-tecnico-parcial.md`.
+4. **Atualizem os links nos documentos na próxima entrega:** substituam `joaopedropenna/FinTrack` por `thiagoalves37/FinTrack` (e o novo link do Render quando o subirem) no `README.md` e em `docs/manual-tecnico-parcial.md`.
 
 ---
 
@@ -379,22 +472,24 @@ Conflito acontece apenas quando duas pessoas editaram **as mesmas linhas do mesm
 
 ---
 
-## 7. Roteiro do que Falta para a Entrega Final
+## 7. Roteiro do que Falta para a Entrega Final + Regras do Banco e Backlog
 
-O aplicativo já está com toda a interface do Dependente e do Responsável pronta (incluindo metas, vídeos IA, aulas do YouTube com mini-quiz obrigatório, ofensiva e centrais de notificações dos dois lados). Para fechar a **Entrega Final** do semestre/disciplina, o grupo deve focar em:
+Eu já deixei toda a interface do Dependente e do Responsável pronta (incluindo metas completas, vídeos IA `.mp4`, aulas do YouTube com mini-quiz obrigatório, ofensiva interativa, subtelas de perfil e centrais de notificações dos dois lados). Para fechar a **Entrega Final**, vocês devem focar nestes pontos:
 
-1. **Autenticação e Cadastro (RF01 / RNF03 + LGPD art. 14):**
-   - No backend: instalar `bcryptjs` e `jsonwebtoken`, criar rotas `POST /api/auth/cadastro` e `POST /api/auth/login` usando o model `Usuario.js` (que já diferencia `tipo: 'responsavel'` e `tipo: 'dependente'` e já tem `responsavelId`), exigindo o aceite de consentimento do responsável no cadastro do menor (item 13 do Backlog — LGPD art. 14).
-   - No frontend (`frontend/App.js`): criar a tela de Login/Cadastro e remover o seletor temporário do topo (`Filho (Léo)` / `Pais (Controle)`), abrindo automaticamente a área do Filho ou o Painel dos Pais conforme o `tipo` retornado no login.
+1. **Autenticação, Cadastro e Valores Iniciais Zerados (RF01 / RNF03 + LGPD art. 14):**
+   - **No Backend:** instalar `bcryptjs` e `jsonwebtoken` dentro de `backend/`, criar `POST /api/auth/cadastro` e `POST /api/auth/login` usando `Usuario.js` (que já tem `tipo: 'responsavel' | 'dependente'` e `responsavelId`) e já criar automaticamente uma `Conta` com **`saldo: 0`** para o dependente novo. Exigir confirmação de consentimento do responsável no cadastro do menor (item 13 do Backlog — LGPD art. 14).
+   - **No Frontend (`App.js` e `FinanceContext.js`):** criar a tela de Login/Cadastro, remover o seletor temporário do topo (`Filho (Léo)` / `Pais (Controle)`) e carregar do banco o saldo, pontos e ofensiva reais do usuário logado (lembrando que a professora observou na avaliação que **todo usuário novo cadastrado deve começar com saldo `R$ 0,00`, `0` pontos e `0` dias de ofensiva**, e não com os valores fixos `R$ 148,75` / `150 pts` do protótipo!).
 2. **Conectar todas as telas ao MongoDB Atlas em produção:**
-   - Integrar as rotas de metas (`GET/POST /api/metas` e depósito) ao `FinanceContext.js` usando o `usuarioId` logado.
-   - Subir o `Web Service` do backend no Render conectado ao **MongoDB Atlas** (seguindo a seção **4.5** deste guia).
-3. **Atualizar a Documentação Final:**
-   - Completar as seções finais do Manual Técnico (estrutura detalhada do banco, implantação em produção e solução de problemas) e atualizar os status de `Parcial` / `Planejado` para `Concluído` em `docs/product-backlog.csv`.
+   - Integrar as rotas de metas (`GET/POST /api/metas` e atualização de saldo guardado) ao `FinanceContext.js` passando o `usuarioId` logado.
+   - Subir o `Static Site` (Frontend) e o `Web Service` (Backend) no Render conectados ao **MongoDB Atlas** (seguindo as seções **4.3** e **4.5** deste guia).
+   - **Dica importante sobre Transações do MongoDB (`session.withTransaction`):** o `aprovacaoController.js` usa transações atômicas do Mongoose (`session.withTransaction`) para debitar o saldo com segurança. Isso exige que o MongoDB rode como *Replica Set*. O **MongoDB Atlas gratuito (`M0`) já é um Replica Set por padrão** e roda isso perfeitamente! (Se alguém tentar rodar num MongoDB instalado local no Windows em modo *Standalone*, o `withTransaction` dá erro — então usem uma URI gratuita do Atlas também no `backend/.env` local para testar aprovações sem dor de cabeça!).
+3. **Cuidado ao editar o `docs/product-backlog.csv`:**
+   - **NÃO abram e salvem o `product-backlog.csv` direto pelo Excel em português** para commitar no Git: o Excel brasileiro troca todas as vírgulas `,` por ponto e vírgula `;` e estraga os acentos (`UTF-8`), quebrando a visualização da tabela no GitHub!
+   - Editem o `docs/product-backlog.csv` sempre pelo **VS Code** (em `UTF-8`, separado por vírgula `,`, colocando entre `"aspas duplas"` qualquer texto que tenha vírgula dentro). Só exportem uma cópia para `.xlsx` na hora de anexar no AVA!
 
 ---
 
-## 8. Perguntas Frequentes e Solução de Erros Comuns (FAQ)
+## 8. Perguntas Frequentes e Solução de Erros Comuns (FAQ Completo)
 
 ### 1. "Dei merge na `main`, apareceu `Live` no Render, mas no celular continua igual antes!"
 - Abra `frontend/public/sw.js`, mude o número em `CACHE_NAME` (ex.: `fintrack-pwa-v8` -> `fintrack-pwa-v9`), faça commit e push na `main`. Depois feche completamente o app no celular e abra novamente.
@@ -405,10 +500,22 @@ O aplicativo já está com toda a interface do Dependente e do Responsável pron
 ### 3. "Rodei `npm run backend` e apareceu `Error: listen EADDRINUSE: address already in use :::3000`"
 - Significa que já existe outro terminal com o backend aberto usando a porta `3000`. Procure os terminais abertos no canto direito do painel Terminal no VS Code e feche o duplicado (ou pressione `Ctrl + C` nele).
 
-### 4. "Chamei a API local em `/api/aprovacoes/pendentes` e ela respondeu erro `503 Banco indisponível`"
+### 4. "No Windows PowerShell, rodei `npm` e deu erro vermelho ` a execução de scripts foi desabilitada neste sistema`"
+- É um bloqueio padrão do Windows em computadores novos. Rode este comando uma vez no terminal do PowerShell do VS Code e confirme:
+  ```powershell
+  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+  ```
+
+### 5. "Tentei dar `git push` e deu erro `Updates were rejected because the remote contains work that you do not have`"
+- Significa que outro colega subiu commits no GitHub depois da última vez que você atualizou seu PC. Rode `git pull origin main` primeiro para juntar as novidades, teste e depois dê `git push`.
+
+### 6. "Criei um campo novo no Controller do Backend, mandei salvar no MongoDB, não deu erro, mas o campo sumiu!"
+- Os Schemas do Mongoose (`backend/src/models/*.js`) usam modo estrito (`strict: true`) por padrão: qualquer campo que **não estiver declarado dentro do arquivo do Model** é ignorado silenciosamente pelo Mongoose na hora de salvar. Sempre declare o campo novo no Model correspondente antes de usá-lo no Controller!
+
+### 7. "Chamei a API local em `/api/aprovacoes/pendentes` e ela respondeu erro `503 Banco indisponível`"
 - As rotas de aprovação e de gravação transacional exigem que o **MongoDB** esteja conectado (`MONGODB_URI` configurada em `backend/.env`). Sem banco conectado, o backend responde `503` de propósito e o frontend usa a reserva local em memória.
 
-### 5. "Como não perder nota na documentação com a professora?"
+### 8. "Como não perder nota na documentação com a professora?"
 - **Zero emojis** nos arquivos oficiais (`README.md`, `docs/manual-tecnico-parcial.md`, `docs/estrutura-banco-dados.md` e `docs/roteiro-testes-api.md`) — excesso de emojis dá aparência de texto gerado automaticamente.
 - **Honestidade técnica:** nunca marquem no Manual Técnico ou no Backlog algo como `Concluído` se ainda estiver só simulado na tela. A professora confere o código dos `controllers` e `models` linha por linha!
 - **Blocos de código no Markdown:** sempre que abrirem três crases (`` ```json `` ou `` ```bash ``), confiram no preview do GitHub se fecharam com `` ``` `` embaixo, senão o resto do documento inteiro vira bloco de código.
