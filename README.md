@@ -49,6 +49,7 @@ Como instalar na tela inicial do celular:
 Documentação técnica complementar na pasta `docs/`:
 - [Manual Técnico Parcial](docs/manual-tecnico-parcial.md) — arquitetura básica (opção C), referência completa da API (opção B1) e rastreabilidade de requisitos.
 - [Estrutura do Banco de Dados](docs/estrutura-banco-dados.md) — mapeamento entre o diagrama de 7 classes e as 4 coleções Mongoose, relacionamentos e comportamento sem o Atlas.
+- [Diagrama de Classes UML](docs/Diagrama%20de%20Classes.pdf) e [Diagrama de Casos de Uso UML](docs/Diagramas%20de%20caso%20de%20uso.pdf) — modelagem estrutural das 7 classes e fluxos dos atores Dependente, Responsável e sistema externo.
 - [Product Backlog](docs/product-backlog.csv) — itens numerados de 1 a 13, priorização MoSCoW, critérios Dado/Quando/Então, histórico de mudanças e item de conformidade com a LGPD (art. 14).
 - [Roteiro de Testes da API](docs/roteiro-testes-api.md) e [Coleção de Requisições HTTP](docs/api-requests.http) — comandos `curl` e requisições prontas para validação dos endpoints.
 
