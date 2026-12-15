@@ -13,7 +13,7 @@ O FinTrack auxilia crianças e adolescentes a registrar despesas do cotidiano, a
 
 A interface do projeto está publicada no Render como um site estático e Progressive Web App (PWA), permitindo avaliação direta no navegador do computador ou celular sem necessidade de instalação local:
 
-- Link de acesso: https://fintrack-kiyt.onrender.com
+- Link de acesso: https://fintrack-4949.onrender.com/
 
 Como instalar na tela inicial do celular:
 - **iOS (Safari):** abra o link no Safari, toque em **Compartilhar** e selecione **Adicionar à Tela de Início**.
