@@ -24,7 +24,7 @@ Como instalar na tela inicial do celular:
 
 ## Funcionalidades
 
-### Perfil Dependente (criança / jovem)
+### Perfil Dependente (Criança / Jovem)
 - **Início:** exibe saldo atual (com opção de ocultar valores), ofensiva diária, resumo das metas de poupança, dicas financeiras, vídeos educativos curtos gerados por IA (*Aprender Finanças*) e central rápida de notificações no ícone de sino.
 - **Minhas Metas:** criação de novos objetivos financeiros, registro de depósitos a partir do saldo disponível, barra de progresso percentual e remoção com estorno ao saldo.
 - **Nova Despesa e Confirmação:** teclado numérico em tela, escolha de categoria, conferência do limite diário configurado e envio do pedido para aprovação parental.
