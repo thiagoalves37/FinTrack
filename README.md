@@ -2,8 +2,8 @@
 
 Aplicativo de educação financeira para crianças e jovens com controle parental, desenvolvido na disciplina **Práticas Extensionistas Integradoras III** (Engenharia de Software — UBM), sob orientação da **Profa. Ma. Laila Alves Santos**.
 
-- Repositório oficial: https://github.com/joaopedropenna/FinTrack
-- Aplicação publicada (Web / PWA): https://fintrack-kiyt.onrender.com
+- Repositório oficial: https://github.com/thiagoalves37/FinTrack
+- Aplicação publicada (Web / PWA): https://fintrack-4949.onrender.com/
 
 ## Sobre o projeto
 
