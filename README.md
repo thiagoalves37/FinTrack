@@ -71,7 +71,7 @@ npm --version
 1. Clone o repositório oficial e acesse a pasta raiz do projeto:
 
 ```bash
-git clone https://github.com/joaopedropenna/FinTrack.git
+git clone https://github.com/thiagoalves37/FinTrack.git
 cd FinTrack
 ```
 
